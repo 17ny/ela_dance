@@ -70,7 +70,11 @@ def sum_of_row_or_column(array):
         if row_or_column == '1':
             while True:
                 try:
-                    row = array[int(input('Введите номер строки: ')) - 1]
+                    row_num = int(input('Введите номер строки: '))
+                    row = array[row_num - 1]
+                    if row <= 0:
+                        print('Номер строки - положительное число')
+                        continue
                     return sum(row)
                 except ValueError:
                     print('Номер строки - целое число')
@@ -79,7 +83,11 @@ def sum_of_row_or_column(array):
         elif row_or_column == '2':
             while True:
                 try:
-                    column = array[:, int(input('Введите номер столбца: ')) - 1]
+                    column_num = int(input('Введите номер столбца: '))
+                    column = array[:, column_num - 1]
+                    if column_num <= 0:
+                        print('Номер столбца - положительное число')
+                        continue
                     return sum(column)
                 except ValueError:
                     print('Номер столбца - целое число')
@@ -112,7 +120,7 @@ def search_10(array):
 
 def delete_max_number(array):
     del_k = 0
-    max_num = 0
+    max_num = array[0][0]
     for i in range(len(array)):
         for j in range(len(array[i])):
             if array[i][j] > max_num:
