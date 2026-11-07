@@ -85,6 +85,16 @@ def sum_of_row_or_column(array):
             except IndexError:
                 print('Такого стролбца в матрице нет')
 
+def diagonal(array):
+    if len(array) != len(array[0]):
+        return 'Массив должен быть квадратным'
+    main_diagonal = []
+    side_diagonal = []
+    len_array = len(array) - 1
+    for i in range(len_array + 1):
+        main_diagonal.append(int(array[i][i]))
+        side_diagonal.append(int(array[i][len_array-i]))
+    return main_diagonal, side_diagonal
 
 def main():
     array = None
@@ -113,12 +123,18 @@ def main():
                 choise_action_f = input('Введите номер функции:\n'
                                         '1. Сумма элементов с нечетными индексами\n'
                                         '2. Сумма элементов строки или столбца\n'
-                                        '3. Назад\n')
+                                        '3. Вывести главную и побочную диагональ(требуется квадратная матрица)\n'
+                                        '4. Назад\n')
                 if choise_action_f == '1':
                     print(sum_of_odd_indexes(array))
                 elif choise_action_f == '2':
                     print(sum_of_row_or_column(array))
                 elif choise_action_f == '3':
+                    diagonals = diagonal(array)
+                    print(f'Главная диагональ: {diagonals[0]}\n'
+                          f'Побочная диагональ: {diagonals[1]}\n')
+
+                elif choise_action_f == '4':
                     break
         elif choise_action == '4':
             break
