@@ -60,6 +60,32 @@ def sum_of_odd_indexes(array):
             if (i + 1) % 2 == 1 and (j + 1) % 2 == 1:
                 s += array[i][j]
     return s
+
+def sum_of_row_or_column(array):
+
+    row_or_column = input('Сумму чего найти:\n'
+                          '1. Строка\n'
+                          '2. Столбец\n')
+    if row_or_column == '1':
+        while True:
+            try:
+                row = array[int(input('Введите номер строки: ')) - 1]
+                return sum(row)
+            except ValueError:
+                print('Номер строки - целое число')
+            except IndexError:
+                print('Такой строки в матрице нет')
+    elif row_or_column == '2':
+        while True:
+            try:
+                column = array[:, int(input('Введите номер столбца: ')) - 1]
+                return sum(column)
+            except ValueError:
+                print('Номер столбца - целое число')
+            except IndexError:
+                print('Такого стролбца в матрице нет')
+
+
 def main():
     array = None
     while True:
@@ -80,17 +106,19 @@ def main():
             else:
                 view_array(array)
         elif choise_action == '3':
+            if array is None:
+                print('Массив не был создан')
+                continue
             while True:
                 choise_action_f = input('Введите номер функции:\n'
                                         '1. Сумма элементов с нечетными индексами\n'
-                                        '2. Назад\n')
+                                        '2. Сумма элементов строки или столбца\n'
+                                        '3. Назад\n')
                 if choise_action_f == '1':
-                    if array is None:
-                        print('Массив не был создан')
-                        continue
-                    else:
-                        print(sum_of_odd_indexes(array))
+                    print(sum_of_odd_indexes(array))
                 elif choise_action_f == '2':
+                    print(sum_of_row_or_column(array))
+                elif choise_action_f == '3':
                     break
         elif choise_action == '4':
             break
