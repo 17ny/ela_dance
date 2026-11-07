@@ -87,14 +87,25 @@ def sum_of_row_or_column(array):
 
 def diagonal(array):
     if len(array) != len(array[0]):
-        return 'Массив должен быть квадратным'
-    main_diagonal = []
-    side_diagonal = []
-    len_array = len(array) - 1
-    for i in range(len_array + 1):
-        main_diagonal.append(int(array[i][i]))
-        side_diagonal.append(int(array[i][len_array-i]))
-    return main_diagonal, side_diagonal
+        print('Массив должен быть квадратным')
+        return None
+    else:
+        main_diagonal = []
+        side_diagonal = []
+        len_array = len(array) - 1
+        for i in range(len_array + 1):
+            main_diagonal.append(int(array[i][i]))
+            side_diagonal.append(int(array[i][len_array-i]))
+        return main_diagonal, side_diagonal
+
+def search_10(array):
+    rows_with_10 = []
+    for i in range(len(array)):
+        for j in range(len(array[i])):
+            if array[i][j] == 10:
+                rows_with_10.append(i+1)
+                break
+    return rows_with_10
 
 def main():
     array = None
@@ -124,17 +135,20 @@ def main():
                                         '1. Сумма элементов с нечетными индексами\n'
                                         '2. Сумма элементов строки или столбца\n'
                                         '3. Вывести главную и побочную диагональ(требуется квадратная матрица)\n'
-                                        '4. Назад\n')
+                                        '4. Поиск строк, где есть хотя бы один элемент = 10\n'
+                                        '5. Назад\n')
                 if choise_action_f == '1':
                     print(sum_of_odd_indexes(array))
                 elif choise_action_f == '2':
                     print(sum_of_row_or_column(array))
                 elif choise_action_f == '3':
                     diagonals = diagonal(array)
-                    print(f'Главная диагональ: {diagonals[0]}\n'
-                          f'Побочная диагональ: {diagonals[1]}\n')
-
+                    if diagonals is not None:
+                        print(f'Главная диагональ: {diagonals[0]}\n'
+                              f'Побочная диагональ: {diagonals[1]}\n')
                 elif choise_action_f == '4':
+                    print(search_10(array))
+                elif choise_action_f == '5':
                     break
         elif choise_action == '4':
             break
