@@ -20,8 +20,8 @@ def creating_an_array():
             break
         except ValueError:
             print('Высота это число')
+    array = None
     while True:
-        array = None
         select_action = input('Выбор варианта создания массива: \n'
                               '1. Вручную \n'
                               '2. Автоматически \n'
@@ -50,18 +50,28 @@ def creating_an_array():
             print('Доступные действия: 1, 2, 3\n')
     return array
 
+def view_array(array):
+    print(array)
+
 def main():
+    array = None
     while True:
         choise_action = input('Введите номер действия:\n'
-                             '1. Создание массива\n'
-                             '2. Выход\n')
+                              '1. Создание массива\n'
+                              '2. Просмотр массива\n'
+                              '3. Выход\n')
         if choise_action == '1':
             array = creating_an_array()
             if array is None:
                 print('Массив не был создан')
                 continue
-            print(array)
         elif choise_action == '2':
+            if array is None:
+                print('Массив еще не был создан')
+                continue
+            else:
+                view_array(array)
+        elif choise_action == '3':
             break
 
 main()
