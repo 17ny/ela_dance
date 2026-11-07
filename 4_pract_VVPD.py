@@ -40,7 +40,17 @@ def creating_an_array():
     return array
 
 def main():
-    choise_action = input('Введите номер действия:\n'
-                          '1.Создание массива \n')
+    array = 'Массив не был создан'
+    while True:
+        choise_action = input('Введите номер действия:\n'
+                             '1. Создание массива\n'
+                             '2. Выход\n')
+        if choise_action == '1':
+            array = creating_an_array()
+            print(array)
+            if array is None:
+                continue
+        elif choise_action == '2':
+            break
 
 main()
