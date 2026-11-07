@@ -53,13 +53,21 @@ def creating_an_array():
 def view_array(array):
     print(array)
 
+def sum_of_odd_indexes(array):
+    s = 0
+    for i in range(len(array)):
+        for j in range(len(array[i])):
+            if (i + 1) % 2 == 1 and (j + 1) % 2 == 1:
+                s += array[i][j]
+    return s
 def main():
     array = None
     while True:
         choise_action = input('Введите номер действия:\n'
                               '1. Создание массива\n'
                               '2. Просмотр массива\n'
-                              '3. Выход\n')
+                              '3. Выполнение функций\n'
+                              '4. Выход\n')
         if choise_action == '1':
             array = creating_an_array()
             if array is None:
@@ -72,6 +80,21 @@ def main():
             else:
                 view_array(array)
         elif choise_action == '3':
+            while True:
+                choise_action_f = input('Введите номер функции:\n'
+                                        '1. Сумма элементов с нечетными индексами\n'
+                                        '2. Назад\n')
+                if choise_action_f == '1':
+                    if array is None:
+                        print('Массив не был создан')
+                        continue
+                    else:
+                        print(sum_of_odd_indexes(array))
+                elif choise_action_f == '2':
+                    break
+        elif choise_action == '4':
             break
+        else:
+            print('Доступные действия: 1, 2, 3, 4')
 
 main()
