@@ -1,7 +1,9 @@
-import numpy as np
+'''Модуль работы с массивом'''
 import random as rnd
+import numpy as np
 
 def creating_an_array():
+    '''Функция создания массива'''
     while True:
         try:
             wight = int(input('Введите ширину массива: '))
@@ -33,16 +35,19 @@ def creating_an_array():
                     while True:
                         try:
                             array[i][j] = int(input(f'Введите элемент '
-                                                    f'под номером {i+1} {j+1}: '))
+                                                    f'под номером '
+                                                    f'{i+1} {j+1}: '))
                             break
                         except ValueError:
-                            print('Элементы матрицы - целые числа')
+                            print('Элементы массива - целые числа')
+            print('Массив создан')
             break
         elif select_action == '2':
             array = np.zeros((height, wight), dtype=int)
             for i in range(height):
                 for j in range(wight):
                     array[i][j] = rnd.randint(0, 100)
+            print('Массив создан')
             break
         elif select_action == '3':
             break
@@ -51,9 +56,11 @@ def creating_an_array():
     return array
 
 def view_array(array):
+    '''Функция просмотра массива'''
     print(array)
 
 def sum_of_odd_indexes(array):
+    '''Функция суммы элементов с нечетными индексами'''
     s = 0
     for i in range(len(array)):
         for j in range(len(array[i])):
@@ -62,7 +69,7 @@ def sum_of_odd_indexes(array):
     return s
 
 def sum_of_row_or_column(array):
-
+    '''Функция суммы строки или столбца'''
     while True:
         row_or_column = input('Сумму чего найти:\n'
                               '1. Строка\n'
@@ -71,34 +78,35 @@ def sum_of_row_or_column(array):
             while True:
                 try:
                     row_num = int(input('Введите номер строки: '))
-                    row = array[row_num - 1]
-                    if row <= 0:
+                    if row_num <= 0:
                         print('Номер строки - положительное число')
                         continue
+                    row = array[row_num - 1]
                     return sum(row)
                 except ValueError:
                     print('Номер строки - целое число')
                 except IndexError:
-                    print('Такой строки в матрице нет')
+                    print('Такой строки в массиве нет')
         elif row_or_column == '2':
             while True:
                 try:
                     column_num = int(input('Введите номер столбца: '))
-                    column = array[:, column_num - 1]
                     if column_num <= 0:
                         print('Номер столбца - положительное число')
                         continue
+                    column = array[:, column_num - 1]
                     return sum(column)
                 except ValueError:
                     print('Номер столбца - целое число')
                 except IndexError:
-                    print('Такого стролбца в матрице нет')
+                    print('Такого стролбца в массиве нет')
         else:
             print('Доступные действи: 1, 2')
 
 def diagonal(array):
+    '''Функция вывода диагоналей'''
     if len(array) != len(array[0]):
-        print('Массив должен быть квадратным')
+        print('Матрица должна быть квадратной')
         return None
     else:
         main_diagonal = []
@@ -110,6 +118,7 @@ def diagonal(array):
         return main_diagonal, side_diagonal
 
 def search_10(array):
+    '''Функция поиска строк с 10'''
     rows_with_10 = []
     for i in range(len(array)):
         for j in range(len(array[i])):
@@ -119,6 +128,7 @@ def search_10(array):
     return rows_with_10
 
 def delete_max_number(array):
+    '''Функция удаления столбца с максимальным элементом'''
     del_k = 0
     max_num = array[0][0]
     for i in range(len(array)):
@@ -131,6 +141,7 @@ def delete_max_number(array):
     return array
 
 def main():
+    '''Меню'''
     array = None
     while True:
         choise_action = input('Введите номер действия:\n'
@@ -154,12 +165,23 @@ def main():
                 print('Массив не был создан')
                 continue
             while True:
+                if array.size == 0:
+                    print('Массив полностью удален')
+                    break
                 choise_action_f = input('Введите номер функции:\n'
-                                        '1. Сумма элементов с нечетными индексами\n'
-                                        '2. Сумма элементов строки или столбца\n'
-                                        '3. Вывести главную и побочную диагональ(требуется квадратная матрица)\n'
-                                        '4. Поиск строк, где есть хотя бы один элемент = 10\n'
-                                        '5. Удаление столбца с максимальным числом\n'
+                                        '1. Сумма элементов '
+                                        'с нечетными индексами\n'
+                                        '2. Сумма элементов '
+                                        'строки или столбца\n'
+                                        '3. Вывести главную '
+                                        'и побочную диагональ'
+                                        '(требуется квадратная '
+                                        'матрица)\n'
+                                        '4. Поиск строк, где '
+                                        'есть хотя бы один '
+                                        'элемент = 10\n'
+                                        '5. Удаление столбца '
+                                        'с максимальным числом\n'
                                         '6. Назад\n')
                 if choise_action_f == '1':
                     print(sum_of_odd_indexes(array))
@@ -168,8 +190,10 @@ def main():
                 elif choise_action_f == '3':
                     diagonals = diagonal(array)
                     if diagonals is not None:
-                        print(f'Главная диагональ: {diagonals[0]}\n'
-                              f'Побочная диагональ: {diagonals[1]}\n')
+                        print(f'Главная диагональ: '
+                              f'{diagonals[0]}\n'
+                              f'Побочная диагональ: '
+                              f'{diagonals[1]}\n')
                 elif choise_action_f == '4':
                     print(search_10(array))
                 elif choise_action_f == '5':
@@ -177,10 +201,12 @@ def main():
                 elif choise_action_f == '6':
                     break
                 else:
-                    print('Доступные действия: 1, 2, 3, 4, 5, 6')
+                    print('Доступные действия: '
+                          '1, 2, 3, 4, 5, 6')
         elif choise_action == '4':
             break
         else:
-            print('Доступные действия: 1, 2, 3, 4')
+            print('Доступные действия: '
+                  '1, 2, 3, 4')
 
 main()
