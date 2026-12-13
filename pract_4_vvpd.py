@@ -69,7 +69,8 @@ def sum_of_row_or_column(array):
     while True:
         row_or_column = input('Сумму чего найти:\n'
                               '1. Строка\n'
-                              '2. Столбец\n')
+                              '2. Столбец\n'
+                              '3. Назад\n')
         if row_or_column == '1':
             row_count = array.shape[0]
             row_num = read_integer('Введите номер строки: ', 'Номер строки — целое число.',
@@ -82,8 +83,10 @@ def sum_of_row_or_column(array):
                                       minimum=1, maximum=column_count,
                                       bounds_message=f'Введите номер столбца от 1 до {column_count}.')
             return sum(array[:, column_num - 1])
+        elif row_or_column == '3':
+            return None
         else:
-            print('Доступные действия: 1, 2')
+            print('Доступные действия: 1, 2, 3')
 
 def diagonal(array):
     '''Функция вывода диагоналей'''
@@ -169,7 +172,9 @@ def main():
                 if choise_action_f == '1':
                     print(sum_of_odd_indexes(array))
                 elif choise_action_f == '2':
-                    print(sum_of_row_or_column(array))
+                    result = sum_of_row_or_column(array)
+                    if result is not None:
+                        print(result)
                 elif choise_action_f == '3':
                     diagonals = diagonal(array)
                     if diagonals is not None:
