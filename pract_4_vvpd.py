@@ -132,10 +132,11 @@ def main():
                               '3. Выполнение функций\n'
                               '4. Выход\n')
         if choise_action == '1':
-            array = creating_an_array()
-            if array is None:
-                print('Массив не был создан')
-                continue
+            new_array = creating_an_array()
+            if new_array is None:
+                print('Создание отменено.')
+            else:
+                array = new_array
         elif choise_action == '2':
             if array is None:
                 print('Массив еще не был создан')
@@ -191,4 +192,5 @@ def main():
             print('Доступные действия: '
                   '1, 2, 3, 4')
 
-main()
+if __name__ == '__main__':
+    main()
