@@ -2,26 +2,27 @@
 import random as rnd
 import numpy as np
 
+def read_integer(prompt, invalid_message, *, minimum=None, maximum=None,
+                 bounds_message=None):
+    '''Читает целое число в заданных границах.'''
+    while True:
+        try:
+            value = int(input(prompt))
+        except ValueError:
+            print(invalid_message)
+            continue
+        if (minimum is not None and value < minimum
+                or maximum is not None and value > maximum):
+            print(bounds_message)
+            continue
+        return value
+
 def creating_an_array():
     '''Функция создания массива'''
-    while True:
-        try:
-            wight = int(input('Введите ширину массива: '))
-            if wight <= 0:
-                print('Ширина - положительное число')
-                continue
-            break
-        except ValueError:
-            print('Ширина это число')
-    while True:
-        try:
-            height = int(input('Введите высоту массива: '))
-            if height <= 0:
-                print('Высота - положительное число')
-                continue
-            break
-        except ValueError:
-            print('Высота это число')
+    width = read_integer('Введите ширину массива: ', 'Ширина — целое число.',
+                         minimum=1, bounds_message='Ширина должна быть больше нуля.')
+    height = read_integer('Введите высоту массива: ', 'Высота — целое число.',
+                          minimum=1, bounds_message='Высота должна быть больше нуля.')
     array = None
     while True:
         select_action = input('Выбор варианта создания массива: \n'
@@ -29,24 +30,19 @@ def creating_an_array():
                               '2. Автоматически \n'
                               '3. Выход в главное меню \n')
         if select_action == '1':
-            array = np.zeros((height, wight), dtype=int)
+            array = np.zeros((height, width), dtype=int)
             for i in range(height):
-                for j in range(wight):
-                    while True:
-                        try:
-                            array[i][j] = int(input(f'Введите элемент '
-                                                    f'под номером '
-                                                    f'{i+1} {j+1}: '))
-                            break
-                        except ValueError:
-                            print('Элементы массива - целые числа')
+                for j in range(width):
+                    array[i, j] = read_integer(
+                        f'Введите элемент под номером {i + 1} {j + 1}: ',
+                        'Элементы массива — целые числа.')
             print('Массив создан')
             break
         elif select_action == '2':
-            array = np.zeros((height, wight), dtype=int)
+            array = np.zeros((height, width), dtype=int)
             for i in range(height):
-                for j in range(wight):
-                    array[i][j] = rnd.randint(0, 100)
+                for j in range(width):
+                    array[i, j] = rnd.randint(0, 100)
             print('Массив создан')
             break
         elif select_action == '3':
@@ -75,33 +71,19 @@ def sum_of_row_or_column(array):
                               '1. Строка\n'
                               '2. Столбец\n')
         if row_or_column == '1':
-            while True:
-                try:
-                    row_num = int(input('Введите номер строки: '))
-                    if row_num <= 0:
-                        print('Номер строки - положительное число')
-                        continue
-                    row = array[row_num - 1]
-                    return sum(row)
-                except ValueError:
-                    print('Номер строки - целое число')
-                except IndexError:
-                    print('Такой строки в массиве нет')
+            row_count = array.shape[0]
+            row_num = read_integer('Введите номер строки: ', 'Номер строки — целое число.',
+                                   minimum=1, maximum=row_count,
+                                   bounds_message=f'Введите номер строки от 1 до {row_count}.')
+            return sum(array[row_num - 1])
         elif row_or_column == '2':
-            while True:
-                try:
-                    column_num = int(input('Введите номер столбца: '))
-                    if column_num <= 0:
-                        print('Номер столбца - положительное число')
-                        continue
-                    column = array[:, column_num - 1]
-                    return sum(column)
-                except ValueError:
-                    print('Номер столбца - целое число')
-                except IndexError:
-                    print('Такого стролбца в массиве нет')
+            column_count = array.shape[1]
+            column_num = read_integer('Введите номер столбца: ', 'Номер столбца — целое число.',
+                                      minimum=1, maximum=column_count,
+                                      bounds_message=f'Введите номер столбца от 1 до {column_count}.')
+            return sum(array[:, column_num - 1])
         else:
-            print('Доступные действи: 1, 2')
+            print('Доступные действия: 1, 2')
 
 def diagonal(array):
     '''Функция вывода диагоналей'''
